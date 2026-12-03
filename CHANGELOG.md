@@ -1,0 +1,7 @@
+- First release
+- Replaces the game's macro window: every macro listed by name with a preview of its first line
+- Drag macros between the account, the current character and logged-out characters to move or copy them
+- Moved macros go back to the same action bar buttons
+- Macro editor with icon search, unsaved-changes guard and Shift-click links
+- Closes in combat and reopens afterwards
+- Blizzard look, with EllesmereUI skin support

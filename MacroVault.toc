@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: MacroVault
+## Notes: A readable macro window: every macro by name, and drag and drop between your account and your characters.
+## Author: Stark
+## Version: 0.1.0
+## SavedVariables: MacroVaultDB
+## OptionalDeps: EllesmereUI
+## IconTexture: Interface\AddOns\MacroVault\Media\MacroVaultIcon
+
+Core.lua
+Store.lua
+Macros.lua
+Templates.xml
+UI\Window.lua
+UI\Editor.lua
+UI\IconPicker.lua
+Skin.lua
+Replace.lua

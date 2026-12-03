@@ -1,0 +1,18 @@
+# Release builds
+*.zip
+dist/
+
+# Reference addon (GPLv2, not part of MacroVault)
+references/
+
+# Editors
+.vscode/
+.history/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Development notes, kept locally
+DEVELOPMENT.md
