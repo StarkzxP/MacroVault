@@ -28,6 +28,7 @@ The gear button next to the close button:
 - Open MacroVault instead of the game's macro window.
 - Put moved macros back on the action bars.
 - Close in combat and reopen when it ends.
+- Use the EllesmereUI skin (when EllesmereUI is installed).
 
 ## Commands
 

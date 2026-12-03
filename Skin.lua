@@ -2,8 +2,9 @@ local _, ns = ...
 
 -------------------------------------------------------------------------------
 -- EllesmereUI look, through its public skinning API (SKINNING_API.md in
--- EllesmereUI). Without EllesmereUI, or with its third-party skinning off for
--- MacroVault, nothing here runs and the window keeps Blizzard's frames.
+-- EllesmereUI). Without EllesmereUI, with its third-party skinning off for
+-- MacroVault, or with MacroVault's "EllesmereUI skin" option off, nothing
+-- here runs and the window keeps Blizzard's frames.
 -------------------------------------------------------------------------------
 
 local Skin = {}
@@ -142,12 +143,38 @@ local function Recolor()
     frame.ListBox:ForEachFrame(ColorHighlights)
 end
 
-if EllesmereUI and EllesmereUI.RegisterSkin then
-    EllesmereUI.RegisterSkin("MacroVault", function(facade)
-        S = facade
-        S.OnLooksChanged(Recolor)
-        -- The windows are built on first open, usually after this.
-        if ns.UI.frame then Skin.Window(ns.UI.frame) end
-        if ns.IconPicker.frame then Skin.IconPicker(ns.IconPicker.frame) end
+-- EllesmereUI hands over its facade when it is ready, which may be before
+-- this addon's saved options are loaded, so the skin is applied once both
+-- are there. The "ellesmereSkin" option can turn it off; undoing a skin
+-- that was already applied takes a reload.
+local facade
+
+local function Activate()
+    if S or not facade or not ns.Store.db or not ns.Store.db.options.ellesmereSkin then return end
+    S = facade
+    S.OnLooksChanged(Recolor)
+    -- The windows are built on first open, usually after this.
+    if ns.UI.frame then Skin.Window(ns.UI.frame) end
+    if ns.IconPicker.frame then Skin.IconPicker(ns.IconPicker.frame) end
+end
+
+function Skin.Available()
+    return EllesmereUI and EllesmereUI.RegisterSkin and true or false
+end
+
+function Skin.IsActive()
+    return S ~= nil
+end
+
+-- Called when the option changes. Turning it on applies the skin now.
+function Skin.Refresh()
+    Activate()
+end
+
+if Skin.Available() then
+    EllesmereUI.RegisterSkin("MacroVault", function(f)
+        facade = f
+        Activate()
     end)
+    ns.On("LOGIN", Activate)
 end

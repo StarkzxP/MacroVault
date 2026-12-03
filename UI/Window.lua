@@ -754,8 +754,33 @@ local function BuildOptionsMenu(_, root)
         root:CreateCheckbox("Close in combat and reopen when it ends",
             function() return options.combatHide end,
             function() options.combatHide = not options.combatHide end)
+        if ns.Skin.Available() then
+            root:CreateCheckbox("Use the EllesmereUI skin",
+                function() return options.ellesmereSkin end,
+                function()
+                    options.ellesmereSkin = not options.ellesmereSkin
+                    if options.ellesmereSkin then
+                        ns.Skin.Refresh()
+                    elseif ns.Skin.IsActive() then
+                        StaticPopup_Show("MACROVAULT_RELOAD_SKIN")
+                    end
+                end)
+        end
     end
 end
+
+-- Taking the skin off needs a reload.
+StaticPopupDialogs.MACROVAULT_RELOAD_SKIN = {
+    text = "MacroVault goes back to the Blizzard look after a reload.",
+    button1 = "Reload now",
+    button2 = "Later",
+    OnAccept = function()
+        ReloadUI()
+    end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+}
 
 local function CreateOptionsButton()
     -- A DropdownButton opens its menu on click and closes it on the next one.

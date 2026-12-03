@@ -5,3 +5,4 @@
 - Macro editor with icon search, unsaved-changes guard and Shift-click links
 - Closes in combat and reopens afterwards
 - Blizzard look, with EllesmereUI skin support
+- Option to turn off the EllesmereUI skin

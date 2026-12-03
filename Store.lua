@@ -35,6 +35,7 @@ function Store.Init()
     if options.replaceBlizzard == nil then options.replaceBlizzard = true end
     if options.restoreSlots == nil then options.restoreSlots = true end
     if options.combatHide == nil then options.combatHide = true end
+    if options.ellesmereSkin == nil then options.ellesmereSkin = true end
     Store.db = db
 end
 
